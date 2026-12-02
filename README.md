@@ -6,6 +6,8 @@ Zettel und Tags, zählt die Häufigkeit der Tags und weist die Anzahl der im
 aktuellen Monat veröffentlichten Zettel aus. Der Zugriff auf den Zettelstore
 erfolgt ausschließlich lesend.
 
+## [Projektauftrag](https://github.com/INFECTEDGG/swt-zettelanalyse/wiki/Projektauftrag-–-Zettelanalyse)
+
 ## Voraussetzungen
 
 Diese Anleitung setzt voraus, dass

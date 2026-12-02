@@ -12,8 +12,8 @@ func main() {
 	// Allow the Zettelstore address to be configured at startup.
 	address := flag.String(
 		"adresse",
-		"http://127.0.0.1:23123",
-		"Zettelstore server address",
+		"http://localhost:23123",
+		"Adresse des Zettelstores",
 	)
 	flag.Parse()
 

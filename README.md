@@ -1,102 +1,90 @@
-# Projektauftrag – Zettelanalyse
+# Zettelanalyse
 
-## Kurzbeschreibung des Vorhabens
+Zettelanalyse ist eine grafische Go-Anwendung, die Zettel über die
+REST-Schnittstelle eines Zettelstores einliest. Sie zeigt die vorhandenen
+Zettel und Tags, zählt die Häufigkeit der Tags und weist die Anzahl der im
+aktuellen Monat veröffentlichten Zettel aus. Der Zugriff auf den Zettelstore
+erfolgt ausschließlich lesend.
 
-Zettelanalyse ist eine in **Go** entwickelte Anwendung, die das Schreibverhalten im Zettelstore auswertet und grafisch darstellt, ähnlich wie die Bildschirmzeit auf dem Smartphone.
+## Voraussetzungen
 
-Die Anwendung liest die Zettel über die **REST-API des Zettelstores** aus und zeigt in Diagrammen, in welchen Monaten wie viele Zettel erstellt wurden.
+Diese Anleitung setzt voraus, dass
 
-Per Klick auf einen Zeitraum werden die dort erstellten Zettel aufgelistet.
+- das Repository bereits geklont oder als ZIP-Datei entpackt wurde,
+- Go 1.27.4 installiert ist und
+- Zettelstore 3.1.4 unter <http://localhost:23123/> läuft.
 
-Zusätzlich wird ausgewertet, welche Tags (z. B. `#uni`, `#essen`) am häufigsten verwendet werden.
+Es muss keine weitere Software separat installiert werden. Die benötigten
+Go-Module werden beim Bauen automatisch geladen.
 
-Der Zettelstore speichert Wissen, bietet aber bisher keinen Überblick über das eigene Schreibverhalten. Man sieht nicht, wann man aktiv war, welche Themen einen besonders beschäftigen oder ob man regelmäßig am eigenen Zettelkasten arbeitet.
+## Bauen
 
-**Zettelanalyse macht diese Informationen auf einen Blick sichtbar.**
+Im obersten Verzeichnis des Repositorys wird genau dieser Befehl ausgeführt:
 
----
+```console
+go build .
+```
 
-## Ziele
+Dadurch entsteht unter Linux und macOS die ausführbare Datei
+`Zettelanalyse`, unter Windows die Datei `Zettelanalyse.exe`.
 
-- Entwicklung einer Anwendung in **Go** zur Analyse und Visualisierung von Zetteln
-- Anbindung an den Zettelstore über die **REST-API** (nur lesender Zugriff)
-- Darstellung der Anzahl erstellter Zettel pro **Monat** als Säulendiagramm
-- Detailansicht: Auflistung der Zettel eines ausgewählten Zeitraums per Klick
-- Auswertung und Darstellung der am häufigsten verwendeten **Tags**
-- Verbesserung des Überblicks über die eigene Wissenssammlung und das eigene Schreibverhalten
+## Bereitstellen und starten
 
----
+Die erzeugte Programmdatei darf in ein beliebiges anderes Verzeichnis kopiert
+und von dort gestartet werden. Weitere Dateien oder Verzeichnisse aus dem
+Repository werden zur Laufzeit nicht benötigt.
 
-## Grob geschätzter Personal- und Zeitaufwand
+Unter Linux und macOS:
 
-- **Teamgröße:** 9 Personen
-- **Entwicklungszeit:** 12 Wochen
-- **Arbeitsaufwand:** 20 Stunden pro Person
-- **Gesamtzeit:** 180 Stunden
+```console
+./Zettelanalyse
+```
 
----
+Unter Windows in PowerShell:
 
-## Grobe Kostenschätzung
+```powershell
+.\Zettelanalyse.exe
+```
 
-- Keine direkten finanziellen Kosten
-- Nutzung vorhandener Software und Hardware:
-  - Go
-  - VS Code
-  - Zettelstore
-  - GitHub
-- Hauptaufwand liegt in der Entwicklungszeit
+Standardmäßig verbindet sich das Programm mit
+`http://localhost:23123`. Eine andere Adresse kann beim Start übergeben werden,
+zum Beispiel:
 
----
+```console
+./Zettelanalyse -adresse http://192.0.2.10:23123
+```
 
-## Wichtige Meilensteine (inkl. Endtermin)
+Unter Windows wird im letzten Befehl `./Zettelanalyse` durch
+`.\Zettelanalyse.exe` ersetzt.
 
-### M1 – Definition der Anforderungen und Architektur
+## Bedienung
 
-Definition der funktionalen und nicht-funktionalen Anforderungen sowie Festlegung der grundlegenden Softwarearchitektur.
+Nach dem Start öffnet sich das Programmfenster und lädt die Zettel automatisch.
+Die obere Tabelle enthält ID, Titel und Tags der gelesenen Zettel. Die untere
+Tabelle zeigt, in wie vielen Zetteln die einzelnen Tags vorkommen. In der
+Statuszeile steht außerdem, wie viele Zettel insgesamt und im aktuellen Monat
+geladen wurden.
 
-### M2 – Anbindung an den Zettelstore
+Im Adressfeld kann die URL des Zettelstores geändert werden. Mit
+**Aktualisieren** verbindet sich die Anwendung mit dieser Adresse und lädt die
+Daten erneut. Das Schließen des Fensters beendet das Programm.
 
-Abruf der Zettel und Metadaten über die Zettelstore-API.
+## Erwartete Daten im Zettelstore
 
-### M3 – Auswertungslogik
+Es sind keine speziell vorbereiteten Zettel erforderlich. Der Zettelstore muss
+der Anwendung lediglich lesenden Zugriff auf seine Zettel-Metadaten erlauben.
+Verwendet werden:
 
-Implementierung der Logik zur:
+- die Zettel-ID,
+- `title` für den angezeigten Titel,
+- `tags` für die Tag-Auswertung und
+- `published` für die Monatsauswertung.
 
-- Gruppierung der Zettel nach Monat
-- Auswertung und Zählung der verwendeten Tags
+Fehlt `title`, wird stattdessen die Zettel-ID angezeigt. Fehlt `published`,
+wird für die Monatsauswertung die Zeitangabe aus einer 14-stelligen Zettel-ID
+verwendet. Zettelstore-Systemzettel und das Handbuch werden nicht angezeigt.
 
-### M4 – Visualisierung
-
-Darstellung der Ergebnisse als **Säulendiagramm** inklusive Detailansicht der Zettel eines ausgewählten Zeitraums.
-
-### M5 – Tag-Auswertung
-
-Erweiterung der Anwendung um die Auswertung der verwendeten Tags.
-
-### M6 – Test und Fehlerbehebung
-
-Testen der Anwendung und Behebung identifizierter Fehler.
-
-### M7 – Abschlusspräsentation und Abgabe
-
-
-**Abgabe:** 13.01.2027
-
-
----
-
-## Risikoreflexion
-
-- **Abstimmungsprobleme im Team (9 Personen):** klare Aufgabenverteilung über Issues und regelmäßige kurze Abstimmungen
-- **Lizenzkonflikt mit dem Zettelstore-Client (EUPL-1.2):** Projekt steht unter EUPL-1.2, Client wird nur in der Datenschicht eingebunden
-- **Fehlerhafte Statistik durch Sonderfälle (Systemzettel, Zeitzonen):** Sonderfälle mit Unit-Tests absichern
-- **Erweiterung des Projektumfangs:** erst Kernfunktionen fertigstellen, Nicht-Anforderungen als Grenze nutzen
-- **Zeitdruck vor der Abgabe am 13.01.2027:** funktionsfähige Version bis Mitte Dezember
-
----
 
 ## Unterschriften
 
 **Projektteam:** Maximilian Stephan (223702), Bao Tram Ngo Thi (223165), Joshua Späth (222908), Bernadeta Mesulaj (218884), Dijar Temizkan (227604), Louis Sämann (223519), Leon Lawrence (207272), Naelo Mbonu (225007), Mantas Balciünas (226774).
-
-**Datum:** 14.10.2026

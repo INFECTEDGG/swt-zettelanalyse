@@ -42,7 +42,7 @@ func loadtable(table, tagTable *TTreeviewWidget, source application.ZettelQuelle
 	now := time.Now()
 	monthZettel := application.ZettelInMonth(zettel, now.Year(), int(now.Month()))
 
-	return fmt.Sprintf("%d Zettel geladen, davon %d im %02d/%d", len(zettel), len(monthZettel), int(now.Month()), now.Year())
+	return fmt.Sprintf("%d Zettel geladen, davon %d im %02d/%d (aktualisiert um %s)", len(zettel), len(monthZettel), int(now.Month()), now.Year(), now.Format("15:04:05"))
 }
 
 // StartWindow öffnet das Fenster und zeigt die Zettel aus dem Zettelstore an.

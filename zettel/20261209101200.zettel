@@ -1,0 +1,28 @@
+id: 20261209101200
+title: Gruppenmitglieder
+role: zettel
+syntax: zmk
+created: 20261209101244
+modified: 20261209105810
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223702|Stephan|Maximilian|mastephan
+|223165|Ngo Thi|Bao Tram|bngothi
+|222908|Späth|Joshua|jospaeth
+|227604|Temizkan|Dijar|dtemizkan
+|223519|Sämann|Louis|lsaemann
+|207272|Lawrence|Leon|lawrence
+|225007|Mbonu|Naelo|nmbonu
+|226774|Balciünas|Mantas|balciuenas
+|##218884##|**M**esula**j**|**B**ernadet**a**|>>bmesulaj>>
+
+==== Technik
+Rechnername: {{00000000000002}}
+
+Version: {{00000000000001}}
+
+{{{20261209103800}}}
+
+* [[Offiziellen ZSC-Client für Zettelabruf integrieren|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/5fc7272]]
+* [[Update Offiziellen ZSC-Client plus Client-Test|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/2c07bb8]]
+* [[Last Update Offiziellen ZSC-Client plus Client-Test|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/3996a15]]

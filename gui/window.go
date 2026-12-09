@@ -10,6 +10,7 @@ import (
 	"Zettelanalyse/application"
 
 	. "modernc.org/tk9.0"
+	_ "modernc.org/tk9.0/themes/azure"
 )
 
 // loadtable leert beide Tabellen, lädt die Zettel neu und gibt den Statustext zurück.
@@ -26,7 +27,7 @@ func loadtable(table, tagTable *TTreeviewWidget, source application.ZettelQuelle
 	// Zettel über die Anwendungslogik laden (ohne Systemzettel)
 	zettel, err := application.LoadZettel(source)
 	if err != nil {
-		return "Fehler: " + err.Error()
+		return err.Error()
 	}
 
 	// Zettel-Tabelle füllen
@@ -49,6 +50,7 @@ func loadtable(table, tagTable *TTreeviewWidget, source application.ZettelQuelle
 // address -> aktuelle Adresse des Zettelstores
 // newSource baut aus einer Adresse eine neue ZettelQuelle
 func StartWindow(source application.ZettelQuelle, address string, newSource func(string) application.ZettelQuelle) {
+	ActivateTheme("azure Light")
 	App.WmTitle("Zettelanalyse")
 	WmGeometry(App, "1100x700")
 
@@ -72,6 +74,7 @@ func StartWindow(source application.ZettelQuelle, address string, newSource func
 		text := strings.TrimSpace(entry.Textvariable())
 		// ungültige Adresse: Meldung zeigen und abbrechen
 		if _, err := url.ParseRequestURI(text); err != nil {
+			MessageBox(Icon("error"), Msg(err.Error()), Title("Error"))
 			statusLabel.Configure(Txt("Ungültige Adresse: " + text))
 			return
 		}
@@ -80,7 +83,9 @@ func StartWindow(source application.ZettelQuelle, address string, newSource func
 			address = text
 			source = newSource(text)
 		}
-		statusLabel.Configure(Txt(loadtable(table, tagTable, source)))
+		status := (loadtable(table, tagTable, source))
+		MessageBox(Icon("error"), Msg(status), Title("Error"))
+		statusLabel.Configure(Txt(status))
 	}))
 
 	Pack(entry, Side("left"), Expand(true), Fill("x"), Padx("2m"))

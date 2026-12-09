@@ -1,0 +1,32 @@
+id: 20261209104000
+title: Gruppe 06 Zettelanalyse
+role: zettel
+syntax: zmk
+created: 20261209104037
+modified: 20261209111805
+
+|=MatrikelNr|Nachname|Vorname|Username|
+|226774|Balciünas|Mantas|balciuen|
+|207272|Lawrence|Leon|lawrence|
+|225007|Mbonu|Naelo|nmbonu|
+|218884|Mesulaj|Bernadeta|bmesulaj|
+|223165|Ngo Thi|Bao Tram|bngothi|
+|223519|Sämann|Louis|lsaemann|
+|223702|Stephan|Maximilian|mastephan|
+|##222908##|**S**pät**h**|**J**oshu**a**|>>jospaeth>>|
+
+==== Technik
+
+Rechnername: {{00000000000002}}
+
+ZS-Version: {{00000000000001}}
+
+[[Screenshot|20261209111500]]
+
+{{20261209111500}}
+
+==== Commits
+
+* [[Commit 1|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/940065c]]
+* [[Commit 2|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/67e717e]]
+* [[Commit 3|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/940065c]]

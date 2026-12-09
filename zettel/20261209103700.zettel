@@ -1,0 +1,29 @@
+id: 20261209103700
+title: Teamtabelle
+role: zettel
+syntax: zmk
+created: 20261209103703
+modified: 20261209120707
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223702|Stephan|Maximilian|mastephan
+|223165|Ngo Thi|Bao Tram|bngothi
+|222908|Späth|Joshua|jospaeth
+|227604|Temizkan|Dijar|dtemizkan
+|207272|Lawrence|Leon|lawrence
+|225007|Mbonu|Naelo|nmbonu
+|226774|Balciünas|Mantas|balciuenas
+|218884|Mesulaj|Bernadeta|bmesulaj
+|##223519##|**S**äman**n**|**L**oui**s**|>>lsaemann>>
+
+==== Technik
+Rechnername: {{00000000000002}}
+
+Version: {{00000000000001}}
+
+Screenshot: 
+{{{20261209120600}}}
+
+* [[Zettel laden und Systemzettel filtern|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/858c9fd37cbeec4e48993cc85b9df7ac9acc6b16]]
+* [[Anzahl der Zettel im aktuellen Monat anzeigen|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/7afb4790e21d43bbff1caf6e435640f90542c2ae]]
+* [[Test für ZettelInMonth|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/67929524dd6120fa54a70f422a7f372e0d5eb927]]

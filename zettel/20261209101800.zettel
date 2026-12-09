@@ -1,0 +1,29 @@
+id: 20261209101800
+title: Gruppe Zettelanalyse
+role: zettel
+syntax: zmk
+created: 20261209101826
+modified: 20261209111556
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223702|Stephan|Maximilian|mastephan
+|223165|Ngo Thi|Bao Tram|bngothi
+|222908|Späth|Joshua|jospaeth
+|223519|Sämann|Louis|lsaemann
+|207272|Lawrence|Leon|lawrence
+|225007|Mbonu|Naelo|nmbonu
+|226774|Balciünas|Mantas|balciuenas
+|218884|Mesulaj|Bernadeta|bmesulaj
+|##227604##|**T**emizka**n**|**D**ija**r**|>>dtemizkan>>
+
+==== Technik
+
+Rechnername: {{00000000000002}}
+
+Zettelstore-Version: {{00000000000001}}
+
+{{{20261209110900}}}
+
+* [[Zettel eines Monats filtern (month_filter)|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/a556dfbb842b56351737a8e99d92b287f49a2039]]
+* [[Zettel pro Monat zählen (statistics)|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/62a1eb77a5f7b3351d07f405049886712b687bb9]]
+* [[Jahresauswahl im Fenster + Monatszählung korrigiert|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/d751bf9b9acb2d843f00231de35039ccdd5e430e]]

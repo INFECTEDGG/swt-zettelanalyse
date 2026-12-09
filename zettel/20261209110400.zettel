@@ -1,0 +1,34 @@
+id: 20261209110400
+title: Ausgangszettel - Gruppe 06
+role: zettel
+syntax: zmk
+created: 20261209110448
+modified: 20261209115313
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223165|Ngo Thi|Bao Tram|bngothi
+|222908|Späth|Joshua|jospaeth
+|227604|Temizkan|Dijar|dtemizkan
+|223519|Sämann|Louis|lsaemann
+|207272|Lawrence|Leon|lawrence
+|225007|Mbonu|Naelo|nmbonu
+|226774|Balciünas|Mantas|balciuenas
+|218884|Mesulaj|Bernadeta|bmesulaj
+|##223702##|**S**tepha**n**|**M**aximilia**n**|>>mastephan>>
+
+=== Technik
+
+Rechnername: {{00000000000002}}
+
+Version: {{00000000000001}}
+
+
+=== Screenshot
+
+{{20261209111700}}
+
+
+=== Commits
+* [[add tag visibility of zettel|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/d101a901ff030512de2323c68b8d2f42c7f57298]]
+* [[change vars to english|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/05429f80f62a3cabdea408522aed0de6ab3f5ab0]]
+* [[Update License to correct version|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/a49803d14206876cb917c19dd2acd90463f2694c]]

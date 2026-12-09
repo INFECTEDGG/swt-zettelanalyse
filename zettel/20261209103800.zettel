@@ -1,0 +1,29 @@
+id: 20261209103800
+title: Abgabe 8
+role: zettel
+syntax: zmk
+created: 20261209103820
+modified: 20261209111344
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223702|Stephan|Maximilian|mastephan
+|223165|Ngo Thi|Bao Tram|bngothi
+|222908|Späth|Joshua|jospaeth
+|227604|Temizkan|Dijar|dtemizkan
+|223519|Sämann|Louis|lsaemann
+|225007|Mbonu|Naelo|nmbonu
+|226774|Balciünas|Mantas|balciuenas
+|218884|Mesulaj|Bernadet|bmesulaj
+|##207272##|**L**awrenc**e**|**L**eo**n**|>>lawrence>>
+
+==== Technik
+
+Rechnername: {{00000000000002}}
+
+Version: {{00000000000001}}
+
+{{{20261209105200}}}
+
+* [[Lab 6: Adressfeld und Aktualisieren-Button|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/8bf4bc40e421acfc9ed11ae78d059f8a6f6053ac]]
+* [[Basis-GUI-Elemente (Fenster, Tabelle)|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/6549b73da3421831a372a9f7031a251b64350046]]
+* [[Zeitstempel zu Aktualisieren hinzugefügt|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/75128ad68a8ce3c78cd7f2dd04cbfe5e27dd4e7b]]

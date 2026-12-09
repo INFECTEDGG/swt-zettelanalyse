@@ -1,0 +1,29 @@
+id: 20261209102000
+title: Gruppe 06 – Mitglieder
+role: zettel
+syntax: zmk
+created: 20261209102000
+tags: #swt #lab
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223702|Stephan|Maximilian|mastephan
+|223165|Ngo Thi|Bao Tram|bngothi
+|222908|Späth|Joshua|jospaeth
+|218884|Mesulaj|Bernadeta|bmesulaj
+|227604|Temizkan|Dijar|dtemizkan
+|223519|Sämann|Louis|lsaemann
+|207272|Lawrence|Leon|lawrence
+|225007|Mbonu|Naelo|nmbonu
+|##226774##|**B**alciüna**s**|**M**anta**s**|>>balciuenas>>
+
+==== Technik
+
+Rechnername: {{00000000000002}}
+
+Zettelstore-Version: {{00000000000001}}
+
+{{{20261209102500}}}
+
+* [[Commit 1|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/bb2f4dc02109fc89e195ab15132c76cc3e10053c]]
+* [[Commit 2|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/7bae53f51d34e4575cad165405917ee45d146b71]]
+* [[Commit 3|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/a66b1d80a2afa23e4bc1d8f83e26b2efa492cd7c]]

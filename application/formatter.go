@@ -1,6 +1,6 @@
 package application
 
-// seperateID zerlegt einen 14-stelligen Zettel-ID-String in eine Liste :[Y,M,D,h,m,s]
+// seperateID disassembled a 14 digits zettel-id-string in a list :[Y,M,D,h,m,s]
 func seperateID(timeText string) map[string]string {
 	if len(timeText) < 14 {
 		return map[string]string{}
@@ -15,35 +15,35 @@ func seperateID(timeText string) map[string]string {
 	}
 }
 
-// Formatiere wählt passende Datumselemente (Y,M,D,h,m,s) aus
+// Format chooses matching date elements (Y,M,D,h,m,s) aus
 func format(timeText string, format string) string { return seperateID(timeText)[format] }
 
-// GetJahr gibt das Jahr (Y) aus der Zettel-ID zurück
+// GetYear returns the year (Y) from the Zettel-ID
 func GetYear(timeText string) string {
 	return format(timeText, "Y")
 }
 
-// GetMonat gibt den Monat (M) aus der Zettel-ID zurück
+// GetMonth returns the month (M) from the Zettel-ID
 func GetMonth(timeText string) string {
 	return format(timeText, "M")
 }
 
-// GetTag gibt den Tag (D) aus der Zettel-ID zurück
+// GetTag returns the day (D) from the Zettel-ID
 func GetTag(timeText string) string {
 	return format(timeText, "D")
 }
 
-// GetStunde gibt die Stunde (h) aus der Zettel-ID zurück
+// GetStunde returns the hour (h) from the Zettel-ID
 func GetStunde(timeText string) string {
 	return format(timeText, "h")
 }
 
-// GetMinute gibt die Minute (m) aus der Zettel-ID zurück
+// GetMinute returns the minute (m) from the Zettel-ID
 func GetMinute(timeText string) string {
 	return format(timeText, "m")
 }
 
-// GetSekunde gibt die Sekunde (s) aus der Zettel-ID zurück
+// GetSekunde returns the second (s) from the Zettel-ID
 func GetSekunde(timeText string) string {
 	return format(timeText, "s")
 }

@@ -2,12 +2,12 @@ package application
 
 import "Zettelanalyse/model"
 
-// ZettelQuelle wird von der Datenschicht implementiert (data.ZettelstoreClient).
+// ZettelQuelle gets implemented by the data layer (data.ZettelstoreClient).
 type ZettelQuelle interface {
 	GetZettel() ([]model.Zettel, error)
 }
 
-// LadeZettel holt alle Zettel aus der Quelle und entfernt die Systemzettel.
+// LadeZettel receives all Zettel from the source and removes the system Zettel.
 func LoadZettel(q ZettelQuelle) ([]model.Zettel, error) {
 	all, err := q.GetZettel()
 	if err != nil {
@@ -23,7 +23,7 @@ func LoadZettel(q ZettelQuelle) ([]model.Zettel, error) {
 	return result, nil
 }
 
-// Systemzettel und Handbuch haben IDs mit 0000..., die Startseite 00010000000000.
+// Systemzettel and manual have IDs with 0000..., the start page has ID 00010000000000.
 func systemzettel(id string) bool {
 	return id <= "00010000000000"
 }

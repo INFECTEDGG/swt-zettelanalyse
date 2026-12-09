@@ -30,7 +30,9 @@ func Wtemp(q []model.Zettel) {
 	path := filepath.Join(os.TempDir(), "zettelanalyse_last.txt")
 	err := os.WriteFile(path, []byte(latest.Published), 0644)
 
-	print(err)
+	if err != nil {
+		return
+	}
 }
 
 func loadTemp(q []model.Zettel) {

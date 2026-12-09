@@ -8,14 +8,14 @@ type ZettelQuelle interface {
 }
 
 // LadeZettel holt alle Zettel aus der Quelle und entfernt die Systemzettel.
-func LadeZettel(q ZettelQuelle) ([]model.Zettel, error) {
+func LoadZettel(q ZettelQuelle) ([]model.Zettel, error) {
 	all, err := q.GetZettel()
 	if err != nil {
 		return nil, err
 	}
 	var result []model.Zettel
 	for _, z := range all {
-		if !IstSystemzettel(z.ID) {
+		if !systemzettel(z.ID) {
 			result = append(result, z)
 		}
 	}
@@ -24,6 +24,6 @@ func LadeZettel(q ZettelQuelle) ([]model.Zettel, error) {
 }
 
 // Systemzettel und Handbuch haben IDs mit 0000..., die Startseite 00010000000000.
-func IstSystemzettel(id string) bool {
+func systemzettel(id string) bool {
 	return id <= "00010000000000"
 }

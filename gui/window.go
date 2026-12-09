@@ -12,8 +12,8 @@ import (
 	. "modernc.org/tk9.0"
 )
 
-// loadZettel leert beide Tabellen, lädt die Zettel neu und gibt den Statustext zurück.
-func loadZettel(table, tagTable *TTreeviewWidget, source application.ZettelQuelle) string {
+// loadtable leert beide Tabellen, lädt die Zettel neu und gibt den Statustext zurück.
+func loadtable(table, tagTable *TTreeviewWidget, source application.ZettelQuelle) string {
 	// alte Zeilen der Zettel-Tabelle entfernen
 	for _, item := range table.Children("") {
 		table.Delete(item)
@@ -24,7 +24,7 @@ func loadZettel(table, tagTable *TTreeviewWidget, source application.ZettelQuell
 	}
 
 	// Zettel über die Anwendungslogik laden (ohne Systemzettel)
-	zettel, err := application.LadeZettel(source)
+	zettel, err := application.LoadZettel(source)
 	if err != nil {
 		return "Fehler: " + err.Error()
 	}
@@ -62,7 +62,7 @@ func StartWindow(source application.ZettelQuelle, address string, newSource func
 	tagTable.Heading("count", Txt("Anzahl"))
 
 	// statusLabel zeigt das Ergebnis des ersten Ladens
-	statusLabel := Label(Txt(loadZettel(table, tagTable, source)))
+	statusLabel := Label(Txt(loadtable(table, tagTable, source)))
 
 	// bar enthält Adressfeld und Button in einer Zeile
 	bar := TFrame()
@@ -80,7 +80,7 @@ func StartWindow(source application.ZettelQuelle, address string, newSource func
 			address = text
 			source = newSource(text)
 		}
-		statusLabel.Configure(Txt(loadZettel(table, tagTable, source)))
+		statusLabel.Configure(Txt(loadtable(table, tagTable, source)))
 	}))
 
 	Pack(entry, Side("left"), Expand(true), Fill("x"), Padx("2m"))

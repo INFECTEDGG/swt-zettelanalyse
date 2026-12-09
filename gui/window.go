@@ -43,7 +43,36 @@ func loadtable(table, tagTable *TTreeviewWidget, source application.ZettelQuelle
 	now := time.Now()
 	monthZettel := application.ZettelInMonth(zettel, now.Year(), int(now.Month()))
 
-	return fmt.Sprintf("%d Zettel geladen, davon %d im %02d/%d", len(zettel), len(monthZettel), int(now.Month()), now.Year())
+	return fmt.Sprintf("%d Zettel geladen, davon %d im %02d/%d (aktualisiert um %s)", len(zettel), len(monthZettel), int(now.Month()), now.Year(), now.Format("15:04:05"))
+}
+
+
+func loadYears(source application.ZettelQuelle) []string {
+	zettel, err := application.LoadZettel(source)
+	if err != nil {
+		return []string{}
+	}
+	return application.Years(zettel)
+}
+
+
+func monthText(source application.ZettelQuelle, year string) string {
+	if year == "" {
+		return "Bitte zuerst ein Jahr auswählen."
+	}
+	zettel, err := application.LoadZettel(source)
+	if err != nil {
+		return "Fehler: " + err.Error()
+	}
+
+	count := application.ZettelperMonat(zettel, year)
+	names := []string{"Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"}
+
+	text := "Zettel pro Monat in " + year + ":  "
+	for i := 0; i < len(count); i++ {
+		text = text + fmt.Sprintf("%s: %d   ", names[i], count[i])
+	}
+	return text
 }
 
 // StartWindow öffnet das Fenster und zeigt die Zettel aus dem Zettelstore an.
@@ -66,6 +95,19 @@ func StartWindow(source application.ZettelQuelle, address string, newSource func
 	// statusLabel zeigt das Ergebnis des ersten Ladens
 	statusLabel := Label(Txt(loadtable(table, tagTable, source)))
 
+	// Jahresauswahl: Liste aller Jahre, vorausgewählt ist das neueste
+	years := loadYears(source)
+	selected := ""
+	if len(years) > 0 {
+		selected = years[len(years)-1]
+	}
+	yearBar := TFrame()
+	yearBox := yearBar.TCombobox(Values(years), Textvariable(selected), State("readonly"), Width(8))
+	monthLabel := Label(Txt(monthText(source, selected)))
+	show := yearBar.TButton(Txt("Anzeigen"), Command(func() {
+		monthLabel.Configure(Txt(monthText(source, yearBox.Textvariable())))
+	}))
+
 	// bar enthält Adressfeld und Button in einer Zeile
 	bar := TFrame()
 	entry := bar.TEntry(Textvariable(address))
@@ -83,9 +125,9 @@ func StartWindow(source application.ZettelQuelle, address string, newSource func
 			address = text
 			source = newSource(text)
 		}
-		status := (loadtable(table, tagTable, source))
-		MessageBox(Icon("error"), Msg(status), Title("Error"))
-		statusLabel.Configure(Txt(status))
+		statusLabel.Configure(Txt(loadtable(table, tagTable, source)))
+		// Jahresliste nach dem Neuladen aktualisieren
+		yearBox.Configure(Values(loadYears(source)))
 	}))
 
 	Pack(entry, Side("left"), Expand(true), Fill("x"), Padx("2m"))
@@ -94,6 +136,11 @@ func StartWindow(source application.ZettelQuelle, address string, newSource func
 	Pack(table, Expand(true), Fill("both"))
 	Pack(Label(Txt("Häufigste Tags")), Anchor("w"), Padx("2m"), Pady("2m 0"))
 	Pack(tagTable, Fill("x"), Padx("2m"))
+	Pack(Label(Txt("Jahr:")), Anchor("w"), Padx("2m"), Pady("2m 0"))
+	Pack(yearBox, Side("left"), Padx("2m"))
+	Pack(show, Side("left"), Padx("2m"))
+	Pack(yearBar, Fill("x"), Pady("1m"))
+	Pack(monthLabel, Anchor("w"), Padx("2m"))
 	Pack(statusLabel, Anchor("w"), Padx("2m"), Pady("1m"))
 
 	App.Center().Wait()

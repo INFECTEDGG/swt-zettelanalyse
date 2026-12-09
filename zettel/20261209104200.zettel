@@ -1,0 +1,30 @@
+id: 20261209104200
+title: Mitglieder-Tabelle
+role: zettel
+syntax: zmk
+created: 20261209104207
+modified: 20261209124044
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223702|Stephan|Maximilian|mastephan
+|222908|Späth|Joshua|jospaeth
+|227604|Temizkan|Dijar|dtemizkan
+|223519|Sämann|Louis|lsaemann
+|207272|Lawrence|Leon|lawrence
+|225007|Mbonu|Naelo|nmbonu
+|226774|Balciünas|Mantas|balciuenas
+|218884|Mesulaj|Bernadeta|bmesulaj
+|##223165##|**N**go Th**i**|**B**ao Tra**m**|>>bngothi>>
+
+==== Technik
+Rechnername: {{00000000000002}}
+
+Version: {{00000000000001}}
+
+Screenshot: 
+{{{20261209121800}}}
+
+
+* [[add formatter for zettel|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/1894ffa6d25cb3b3d90fa97af1ec9c2724239830]]
+* [[month_filter.go mit month.go merged|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/35e008ef2c2b336d06c32da8696f5f6eba71adba]]
+* [[fixing minor issues|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/3e691756c8e542bf972221792e082e238af722c8]]

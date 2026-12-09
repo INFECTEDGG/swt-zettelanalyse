@@ -1,0 +1,29 @@
+id: 20261209105300
+title: Gruppenmitglieder
+role: zettel
+syntax: zmk
+created: 20261209105314
+modified: 20261209110224
+
+|=Matrikelnummer|=Familienname|=Vorname|=Benutzerkürzel
+|223702|Stephan|Maximilian|mastephan
+|223165|Ngo Thi|Bao Tram|bngothi
+|222908|Späth|Joshua|jospaeth
+|227604|Temizkan|Dijar|dtemizkan
+|223519|Sämann|Louis|lsaemann
+|207272|Lawrence|Leon|lawrence
+|226774|Balciünas|Mantas|balciuenas
+|218884|Mesulaj|Bernadeta|bmesulaj
+|##225007##|**M**bon**u**|**N**ael**o**|>>nmbonu>>
+
+==== Technik
+Rechnername: {{00000000000002}}
+
+Version: {{00000000000001}}
+
+
+{{{20261209110000}}}
+
+* [[Einzelaufgabe: Datum aus Temp-Datei in Query|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/be17ea469d5e32efb7e1f6191e8d20eca6db5efa]]
+* [[Zettel über Zettelstore-API abrufen|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/ee80ff7d84536e16cf250fa505a2a7b0d30ff9e1]]
+* [[Fenster zeigt Zettel aus dem Zettelstore|https://github.com/INFECTEDGG/swt-zettelanalyse/commit/3b2a60d352087e933782371230f726fcafc42ed5]]

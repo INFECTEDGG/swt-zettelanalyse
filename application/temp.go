@@ -34,7 +34,3 @@ func Wtemp(q []model.Zettel) {
 		return
 	}
 }
-
-func loadTemp(q []model.Zettel) {
-
-}

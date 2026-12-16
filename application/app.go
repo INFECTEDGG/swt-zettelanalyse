@@ -19,7 +19,6 @@ func LoadZettel(q ZettelQuelle) ([]model.Zettel, error) {
 			result = append(result, z)
 		}
 	}
-	Wtemp(result)
 	return result, nil
 }
 

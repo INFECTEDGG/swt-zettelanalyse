@@ -1,0 +1,24 @@
+id: 20261216104700
+title: TF-02 Verbindung zu anderem Port
+role: test
+syntax: zmk
+created: 20261216104752
+
+=== Ziel
+Prüfen, dass sich die Anwendung mit einem Zettelstore auf einem anderen Port als dem Standardport verbinden und dessen Zettel laden kann.
+
+=== Vorbedingung
+Ein Zettelstore 3.1.4 läuft auf Port 23124 und enthält genau den Zettel 20260115100000 „Vorlesung SWT“ mit den Tags #uni #swt. Auf Port 23123 läuft kein Zettelstore. Die Zettelanalyse ist geschlossen.
+
+=== Testdaten
+Adresse ''http://127.0.0.1:23124''
+
+=== Schritte
+* Zettelanalyse starten
+* Prüfen, dass in der Statuszeile eine Fehlermeldung erscheint (Standardadresse nicht erreichbar)
+* Adressfeld leeren und ''http://127.0.0.1:23124'' eingeben
+* Auf „Aktualisieren“ klicken
+* Zetteltabelle und Statuszeile ablesen
+
+=== Erwartetes Ergebnis
+Nach dem Klick auf „Aktualisieren“ zeigt die Tabelle genau einen Zettel mit der ID 20260115100000, dem Titel „Vorlesung SWT“ und den Tags „#uni #swt“. Die Statuszeile zeigt keine Fehlermeldung mehr.

@@ -1,0 +1,49 @@
+id: 20261216110009
+title: TF-09 Keine Tags vorhanden
+role: test
+syntax: zmk
+created: 20261216110009
+
+=== Ziel
+
+Prüfen, ob Zettelanalyse Zettel ohne Tags fehlerfrei verarbeitet, für das ausgewählte Jahr exakt den vorgesehenen Hinweis zeigt und bedienbar bleibt.
+
+=== Vorbedingung
+
+Ein grafischer Desktop mit Go und den Projektabhängigkeiten ist verfügbar. Zettelstore 3.1.4 ist im Terminal als ``zettelstore`` aufrufbar. Der lokale Port ``23129`` ist frei. Für den Test wird eine eigene, schreibgeschützte Instanz mit einem frischen Verzeichnis gestartet.
+
+=== Testdaten
+
+Die drei Zeilen im Datenblock enthalten Zettel-ID, Titel und ``created`` im Format ``JJJJMMTThhmmss``. Der Befehlsblock legt die drei Nutzdaten-Zettel als ``.zettel``-Dateien mit ``role: zettel`` und ``syntax: zmk`` an. Das Metadatenfeld ``tags`` fehlt in allen drei Dateien. Das Testjahr ist 2025.
+
+```
+sh <<'ISSUE8'
+set -eu
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf09.XXXXXX")
+cd "$testdir"
+while IFS='|' read -r zid title created
+do
+    printf 'id: %s\ntitle: %s\nrole: zettel\nsyntax: zmk\ncreated: %s\n\nKontrollierter Testzettel ohne Tags.\n' \
+        "$zid" "$title" "$created" > "$zid.zettel"
+done <<'DATEN'
+20250110100000|Tagesnotiz|20250110100000
+20250615120000|Gesprächsnotiz|20250615120000
+20251231150000|Jahresnotiz|20251231150000
+DATEN
+exec zettelstore run -r -d . -p 23129
+ISSUE8
+```
+
+=== Schritte
+
+# Führe den vollständigen Befehlsblock unter **Testdaten** in einem Terminal aus. Warte auf die Meldung ``Index complete`` und lasse die Testinstanz laufen.
+# Starte Zettelanalyse in einem zweiten Terminal im Stammverzeichnis des Repositorys mit ``go run . -adresse http://127.0.0.1:23129``.
+# Wähle im Feld **Jahr** den Eintrag **2025**.
+# Klicke auf **Anzeigen**.
+# Lies den Hinweis im Bereich **Häufigste Tags** ab und prüfe, ob dort Tag-Zeilen stehen.
+# Klicke bei unveränderter Adresse auf **Aktualisieren**.
+# Prüfe die Statuszeile, die obere Zetteltabelle und erneut den Bereich **Häufigste Tags**.
+
+=== Erwartetes Ergebnis
+
+Der Bereich **Häufigste Tags** zeigt nach **Anzeigen** exakt den Hinweis „Keine Tags in diesem Jahr“ und enthält null Tag-Zeilen. **Aktualisieren** reagiert. Die Statuszeile beginnt mit ``3 Zettel geladen``. Die obere Tabelle zeigt **Tagesnotiz**, **Gesprächsnotiz** und **Jahresnotiz** mit leeren Tag-Zellen. Der Hinweis „Keine Tags in diesem Jahr“ bleibt sichtbar. Bei der Ausführung erscheint keine Fehlermeldung, und das Fenster bleibt bedienbar.

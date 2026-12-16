@@ -1,0 +1,67 @@
+id: 20261216110008
+title: TF-08 Jahresfilter und Systemzettel
+role: test
+syntax: zmk
+created: 20261216110008
+
+=== Ziel
+
+Prüfen, ob die Tag-Auswertung beim Jahreswechsel ausschließlich Zettel aus dem gewählten Erstellungsjahr zählt und Systemzettel ausschließt.
+
+=== Vorbedingung
+
+Ein grafischer Desktop mit Go und den Projektabhängigkeiten ist verfügbar. Zettelstore 3.1.4 und ``curl`` sind im Terminal aufrufbar. Der lokale Port ``23128`` ist frei. Für den Test wird eine eigene, schreibgeschützte Instanz mit einem frischen Verzeichnis gestartet.
+
+=== Testdaten
+
+Die Zeilen im Datenblock enthalten Zettel-ID, Titel, ``created``, ``modified`` und Tags. Beide Zeitfelder verwenden das Format ``JJJJMMTThhmmss``. Ein leeres viertes Feld lässt ``modified`` weg. Der Befehlsblock schreibt ``created`` direkt in die ``.zettel``-Dateien mit ``role: zettel`` und ``syntax: zmk``. Beim Jahresabschluss und Jahresauftakt weicht das Jahr der ID von ``created`` ab. Beim Jahresabschluss liegt auch das aus ``modified`` abgeleitete ``published`` in einem anderen Jahr als ``created``.
+
+Die Datei mit der reservierten ID ``00010000000000`` ersetzt den eingebauten Startzettel ausschließlich in der temporären Testinstanz. Sie trägt den Kontroll-Tag ``#systemprobe`` und den gemeinsamen Tag ``#archiv``.
+
+```
+sh <<'ISSUE8'
+set -eu
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf08.XXXXXX")
+cd "$testdir"
+while IFS='|' read -r zid title created modified tags
+do
+    {
+        printf 'id: %s\ntitle: %s\nrole: zettel\nsyntax: zmk\ncreated: %s\ntags: %s\n' \
+            "$zid" "$title" "$created" "$tags"
+        if [ -n "$modified" ]; then
+            printf 'modified: %s\n' "$modified"
+        fi
+        printf '\nKontrollierter Testzettel.\n'
+    } > "$zid.zettel"
+done <<'DATEN'
+20250101091500|Jahresabschluss|20241231235959|20250101091500|#archiv #wechsel
+20241231170000|Jahresauftakt|20250101000000||#start #wechsel
+20241115100000|Archivnotiz|20241115100000||#archiv
+20250102110000|Startnotiz|20250102110000||#start
+00010000000000|Test-Startzettel|20241231120300||#archiv #systemprobe
+DATEN
+exec zettelstore run -r -d . -p 23128
+ISSUE8
+```
+
+=== Schritte
+
+# Führe den vollständigen Befehlsblock unter **Testdaten** in einem Terminal aus. Warte auf die Meldung ``Index complete`` und lasse die Testinstanz laufen.
+# Rufe in einem zweiten Terminal die Metadatenliste mit ``curl -fsS 'http://127.0.0.1:23128/z?enc=data&q=ORDER%20REVERSE%20published'`` ab. Prüfe als Kontrolle der Testdaten, dass der Eintrag ``00010000000000`` mit ``created`` gleich ``20241231120300`` und den Tags ``#archiv #systemprobe`` in der Antwort enthalten ist.
+# Starte Zettelanalyse im Stammverzeichnis des Repositorys mit ``go run . -adresse http://127.0.0.1:23128``.
+# Wähle im Feld **Jahr** den Eintrag **2024**.
+# Klicke auf **Anzeigen**.
+# Notiere die Zeilen unter **Häufigste Tags** von oben nach unten.
+# Wähle im Feld **Jahr** den Eintrag **2025**.
+# Klicke erneut auf **Anzeigen**.
+# Notiere die Zeilen unter **Häufigste Tags** von oben nach unten.
+
+=== Erwartetes Ergebnis
+
+Unter **Häufigste Tags** erscheinen nach der jeweiligen Jahresauswahl genau die beiden Zeilen des gewählten Jahres in der angegebenen Reihenfolge. Beim Wechsel auf 2025 erscheint die Liste für 2025. ``#systemprobe`` fehlt in beiden Listen.
+
+|=Jahr|=Tag|=Anzahl
+|2024|``#archiv``|2
+|2024|``#wechsel``|1
+|2025|``#start``|2
+|2025|``#wechsel``|1

@@ -1,0 +1,54 @@
+id: 20261216110007
+title: TF-07 Tag-Häufigkeit und Sortierung
+role: test
+syntax: zmk
+created: 20261216110007
+
+=== Ziel
+
+Prüfen, ob die Tag-Auswertung jeden Tag mit der Anzahl seiner Zettel anzeigt und die Zeilen absteigend nach Anzahl sowie bei Gleichstand alphabetisch sortiert.
+
+=== Vorbedingung
+
+Ein grafischer Desktop mit Go und den Projektabhängigkeiten ist verfügbar. Zettelstore 3.1.4 ist im Terminal als ``zettelstore`` aufrufbar. Der lokale Port ``23127`` ist frei. Für den Test wird eine eigene, schreibgeschützte Instanz mit einem frischen Verzeichnis gestartet.
+
+=== Testdaten
+
+Die vier Zeilen im Datenblock enthalten Zettel-ID, Titel, ``created`` im Format ``JJJJMMTThhmmss`` und Tags. Der Befehlsblock legt die vier Nutzdaten-Zettel als ``.zettel``-Dateien mit ``role: zettel`` und ``syntax: zmk`` an. Das Testjahr ist 2025.
+
+```
+sh <<'ISSUE8'
+set -eu
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf07.XXXXXX")
+cd "$testdir"
+while IFS='|' read -r zid title created tags
+do
+    printf 'id: %s\ntitle: %s\nrole: zettel\nsyntax: zmk\ncreated: %s\ntags: %s\n\nKontrollierter Testzettel.\n' \
+        "$zid" "$title" "$created" "$tags" > "$zid.zettel"
+done <<'DATEN'
+20250201100000|Sprintplanung|20250201100000|#planung #review
+20250202100000|Skizze|20250202100000|#entwurf #planung
+20250203100000|Entwurfsbesprechung|20250203100000|#entwurf #planung #review
+20250204100000|Archivnotiz|20250204100000|#archiv
+DATEN
+exec zettelstore run -r -d . -p 23127
+ISSUE8
+```
+
+=== Schritte
+
+# Führe den vollständigen Befehlsblock unter **Testdaten** in einem Terminal aus. Warte auf die Meldung ``Index complete`` und lasse die Testinstanz laufen.
+# Starte Zettelanalyse in einem zweiten Terminal im Stammverzeichnis des Repositorys mit ``go run . -adresse http://127.0.0.1:23127``.
+# Wähle im Feld **Jahr** den Eintrag **2025**.
+# Klicke auf **Anzeigen** neben der Jahresauswahl.
+# Lies unter **Häufigste Tags** die Spalten **Tag** und **Anzahl** von oben nach unten ab.
+
+=== Erwartetes Ergebnis
+
+Unter **Häufigste Tags** erscheinen genau diese vier Zeilen in dieser Reihenfolge.
+
+|=Tag|=Anzahl
+|``#planung``|3
+|``#entwurf``|2
+|``#review``|2
+|``#archiv``|1

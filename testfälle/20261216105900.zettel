@@ -1,0 +1,30 @@
+id: 20261216105900
+title: Testfälle für Zettelanalyse
+role: zettel
+syntax: zmk
+created: 20261216105945
+modified: 20261216110013
+
+=== Anforderung Zettelstore-Verbindung: [[https://github.com/INFECTEDGG/swt-zettelanalyse/issues/1|https://github.com/INFECTEDGG/swt-zettelanalyse/issues/1]]
+
+Der Zugriff auf einen Zettelstore ist die Grundvoraussetzung für die Auswertung. Die Anwendung muss eine erreichbare Adresse zu einem Zettelstore unterstützen und Verbindungsfehler nachvollziehbar melden.
+
+# [[TF-01 Standardverbindung und Datenabruf|]]
+# [[TF-02 Verbindung zu anderem Port|]]
+# [[TF-03 Nicht erreichbarer Zettelstore|]]
+
+=== Anforderung Tag-Auswertung: [[https://github.com/INFECTEDGG/swt-zettelanalyse/issues/8|https://github.com/INFECTEDGG/swt-zettelanalyse/issues/8]]
+
+Die Auswertung der Tags zeigt die thematischen Schwerpunkte des Schreibverhalten. Die Anzahl je Tag, die nachvollziehbare Sortierung und die Auswahl des richtigen Jahres sind entscheidend für verlässliche Ergebnisse.
+
+# [[TF-04 Tag-Häufigkeit und Sortierung|]]
+# [[TF-05 Tag-Auswertung nach ausgewähltem Jahr|]]
+# [[TF-06 Jahr ausschließlich mit ungetaggten Zetteln|]]
+
+=== Anforderung Jahresauswahl: [[https://github.com/INFECTEDGG/swt-zettelanalyse/issues/10|https://github.com/INFECTEDGG/swt-zettelanalyse/issues/10]]
+
+Die Jahresauswahl ermöglicht den Vergleich des Schreibverhaltens über mehrere Jahre. Sie muss das ausgewählte Jahr eindeutig anzeigen und die Daten auf diesen Zeitraum begrenzen, damit die Auswertung nicht durch Daten aus anderen Jahren verfälscht wird.
+
+# [[TF-07 Aktuelles Kalenderjahr beim Start|]]
+# [[TF-08 Wechsel zum vorherigen und nächsten Jahr|]]
+# [[TF-09 Untere und obere Grenze der Jahresauswahl|]]

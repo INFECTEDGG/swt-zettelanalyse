@@ -1,5 +1,5 @@
 id: 20261216110008
-title: TF-08 Jahresfilter und Systemzettel
+title: TF-05 Tag-Auswertung nach ausgewähltem Jahr
 role: test
 syntax: zmk
 created: 20261216110008
@@ -21,7 +21,7 @@ Die Datei mit der reservierten ID ``00010000000000`` ersetzt den eingebauten Sta
 ```
 sh <<'ISSUE8'
 set -eu
-testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf08.XXXXXX")
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf05.XXXXXX")
 cd "$testdir"
 while IFS='|' read -r zid title created modified tags
 do

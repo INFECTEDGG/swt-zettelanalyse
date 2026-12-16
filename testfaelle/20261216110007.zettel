@@ -1,5 +1,5 @@
 id: 20261216110007
-title: TF-07 Tag-Häufigkeit und Sortierung
+title: TF-04 Tag-Häufigkeit und Sortierung
 role: test
 syntax: zmk
 created: 20261216110007
@@ -19,7 +19,7 @@ Die vier Zeilen im Datenblock enthalten Zettel-ID, Titel, ``created`` im Format 
 ```
 sh <<'ISSUE8'
 set -eu
-testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf07.XXXXXX")
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf04.XXXXXX")
 cd "$testdir"
 while IFS='|' read -r zid title created tags
 do

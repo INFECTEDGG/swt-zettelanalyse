@@ -1,5 +1,5 @@
 id: 20261216110009
-title: TF-09 Keine Tags vorhanden
+title: TF-06 Jahr ausschließlich mit ungetaggten Zetteln
 role: test
 syntax: zmk
 created: 20261216110009
@@ -19,7 +19,7 @@ Die drei Zeilen im Datenblock enthalten Zettel-ID, Titel und ``created`` im Form
 ```
 sh <<'ISSUE8'
 set -eu
-testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf09.XXXXXX")
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/tf06.XXXXXX")
 cd "$testdir"
 while IFS='|' read -r zid title created
 do

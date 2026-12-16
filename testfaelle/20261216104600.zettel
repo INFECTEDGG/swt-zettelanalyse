@@ -1,0 +1,28 @@
+id: 20261216104600
+title: TF-03 Nicht erreichbarer Zettelstore
+role: test
+syntax: zmk
+created: 20261216104616
+modified: 20261216104801
+
+=== Ziel
+
+Es wird geprüft, ob bei einer nicht erreichbaren Zettelstore-Adresse eine verständliche Fehlermeldung angezeigt wird.
+
+=== Vorbedingung
+
+Zettelanalyse ist geöffnet. Auf dem lokalen TCP-Port 23125 läuft kein Dienst; dies ist vor Testbeginn zu überprüfen.
+
+=== Testdaten
+
+Adresse: http://127.0.0.1:23125
+
+=== Schritte
+
+# Die Testadresse in das Adressfeld eintragen.
+# Auf „Aktualisieren“ klicken.
+# Die Rückmeldung der Anwendung abwarten.
+
+=== Erwartetes Ergebnis
+
+Eine sichtbare Fehlermeldung weist darauf hin, dass die Verbindung beziehungsweise der Datenabruf fehlgeschlagen ist. Die Anwendung bleibt geöffnet und kann anschließend erneut bedient werden.

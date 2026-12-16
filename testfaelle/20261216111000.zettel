@@ -1,0 +1,29 @@
+id: 20261216111000
+title: TF-09 Untere und obere Grenze der Jahresauswahl
+role: test
+syntax: zmk
+created: 20261216111029
+
+=== Ziel
+
+Es wird geprüft, dass die Jahresauswahl nur Jahre vom Jahr des ältesten Benutzerzettels bis zum aktuellen Kalenderjahr anbietet.
+
+=== Vorbedingung
+
+Ein Test-Zettelstore läuft unter http://127.0.0.1:23123 mit einem leeren Verzeichnis, in das nur die beiden Benutzerzettel aus den Testdaten als Dateien gelegt wurden (Zettel-ID als Dateiname, Metadatum created mit demselben Wert). Daneben enthält er nur seine Systemzettel. Zettelanalyse ist mit diesem Zettelstore verbunden. Der Test wird im Kalenderjahr 2026 durchgeführt.
+
+=== Testdaten
+
+|=Zettel-ID|=Titel|=created
+|20240115120000|Ältester Zettel|20240115120000
+|20260115120000|Aktueller Zettel|20260115120000
+
+=== Schritte
+
+# Zettelanalyse starten.
+# In der Jahresauswahl so weit wie möglich zu früheren Jahren wechseln und das niedrigste wählbare Jahr notieren.
+# In der Jahresauswahl so weit wie möglich zu späteren Jahren wechseln und das höchste wählbare Jahr notieren.
+
+=== Erwartetes Ergebnis
+
+Das niedrigste wählbare Jahr ist 2024, das höchste wählbare Jahr ist 2026. Weder 2023 noch ein durch Systemzettel entstehendes Jahr (zum Beispiel 0000) noch 2027 wird angeboten.

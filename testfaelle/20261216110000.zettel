@@ -1,0 +1,26 @@
+id: 20261216110000
+title: TF-08 Wechsel zum vorherigen und nächsten Jahr
+role: test
+syntax: zmk
+created: 20261216110000
+
+=== Ziel
+Beim Wechsel des Jahres wird die Anzahl der Zettel pro Monat für das gewählte Jahr angezeigt.
+
+=== Vorbedingung
+Der Zettelstore läuft unter http://localhost:23123 und enthält nur die vier Testzettel.
+
+=== Testdaten
+* 20250115100000 Notiz Januar 2025 A
+* 20250120100000 Notiz Januar 2025 B
+* 20250310100000 Notiz März 2025
+* 20260205100000 Notiz Februar 2026
+
+=== Schritte
+* Zettelanalyse starten.
+* Jahr 2025 auswählen und auf Anzeigen klicken.
+* Jahr 2026 auswählen und auf Anzeigen klicken.
+
+=== Erwartetes Ergebnis
+* Bei 2025 steht Jan 2, Mär 1, alle anderen Monate 0.
+* Bei 2026 steht Feb 1, alle anderen Monate 0.

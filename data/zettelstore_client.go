@@ -44,9 +44,9 @@ func (c *ZettelstoreClient) GetZettel() ([]model.Zettel, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	query := ""
+	query := "ORDER REVERSE published"
 	if c.latestPublished != "" {
-		query = "published>" + c.latestPublished
+		query += " published>" + c.latestPublished
 	}
 	_, _, results, err := c.client.QueryZettelData(ctx, query)
 	if err != nil {

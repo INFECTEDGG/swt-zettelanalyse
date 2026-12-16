@@ -1,0 +1,33 @@
+id: 20261216111900
+title: TF-01 Standardverbindung und Datenabruf
+role: test
+syntax: zmk
+created: 20261216111915
+modified: 20261216113041
+
+=== Ziel
+
+Es wird geprüft, ob die voreingestellte Zettelstore-adresse verwendet wird und die Anwendung die vorhandenen Nutzerdaten abrufen kann.
+
+=== Vorbereitung
+
+Ein separater Testzettelstore ohne Authentifizierung läuft unter http://127.0.0.1:23123 und enthält genau die beiden unten genannten Benutzerzettel neben den automatisch bereitgestellten Systemzetteln.
+Zettelanalyse ist beendet.
+
+=== Testdaten
+
+|=Zettel-ID|Titel|Tags
+|20261129000000|Go Grundlagen|#go
+|20261130000000|Projektplanung|#uni
+
+=== Schritte
+
+# Zettelanalyse ohne Startparameter öffnen.
+# Die angezeigte Adresse im Adressfeld kontrollieren.
+# Falls die Daten nicht beim Start geladen werden, auf "Aktualisieren" klicken.
+# Die angezeigte Zettelliste prüfen.
+# Die beiden Zettel im Zettelstore erneut öffnen und Titel und Tags mit dem Testdaten vergleichen.
+
+=== Erwartetes Ergebnis
+
+Das Adressfeld enthält http://127.0.0.1:23123. Beide Benutzerzettel werden mit ihren jeweiligen IDs und Titeln geladen; es erscheint keine Verbindungsfehlermeldung. Die beiden Zettel sind im Testzettelstore nach dem Abruf unverändert.

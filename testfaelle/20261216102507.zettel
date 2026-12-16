@@ -1,0 +1,31 @@
+title: TF-07 Aktuelles Kalenderjahr beim Start
+role: test
+syntax: zmk
+
+=== Ziel
+
+Es wird geprüft, ob beim Start automatisch das aktuelle Kalenderjahr angezeigt wird und sich Säulendiagramm, Zettelliste und Tag-Auswertung auf dieses Jahr beziehen.
+
+=== Vorbedingung
+
+Ein separater Testzettelstore ohne Authentifizierung läuft unter http://127.0.0.1:23123 und enthält neben den Systemzetteln genau die angegebenen Benutzerzettel. Zettelanalyse ist beendet. Das Systemdatum des Rechners liegt im Jahr 2026.
+
+=== Testdaten
+
+|=Zettel-ID|=Titel|=Tags
+|20250615100000|Notiz 2025|#alt
+|20260615100000|Notiz 2026|#aktuell
+
+Referenz: Kalenderjahr 2026 (Testdurchführung im Jahr 2026).
+
+=== Schritte
+
+# Zettelanalyse ohne Startparameter öffnen.
+# Die Beschriftung über dem Säulendiagramm ablesen, ohne die Jahresnavigation zu betätigen.
+# Die Säulen des Diagramms ablesen.
+# Die Einträge der Zettelliste ablesen.
+# Die Einträge der Tag-Auswertung ablesen.
+
+=== Erwartetes Ergebnis
+
+Über dem Säulendiagramm steht die Beschriftung „2026“. Die Säule für Juni zeigt den Wert 1, alle anderen Monate zeigen 0. Die Zettelliste enthält genau den Zettel „Notiz 2026“. Die Tag-Auswertung enthält genau den Eintrag #aktuell mit der Anzahl 1. Der Zettel „Notiz 2025“ und der Tag #alt erscheinen weder im Diagramm noch in der Liste noch in der Tag-Auswertung.

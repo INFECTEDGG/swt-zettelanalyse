@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"net/url"
 	"strings"
-	"sync"
 	"time"
 
 	"Zettelanalyse/model"
@@ -17,7 +16,6 @@ import (
 type ZettelstoreClient struct {
 	client          *client.Client
 	AbDatum         string // nur Zettel ab diesem Datum (JJJJMMTT), leer = alle
-	mu              sync.Mutex
 	zettels         []model.Zettel
 	latestPublished string
 }
@@ -38,9 +36,6 @@ func NewZettelstoreClient(address string) *ZettelstoreClient {
 
 // GetZettel retrieves all zettel IDs, titles, and tags.
 func (c *ZettelstoreClient) GetZettel() ([]model.Zettel, error) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
